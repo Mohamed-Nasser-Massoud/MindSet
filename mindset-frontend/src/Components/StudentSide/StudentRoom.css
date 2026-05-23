@@ -1,0 +1,282 @@
+/* === Page Base === */
+.room-page {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f9fafc;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Main Layout Container === */
+.room-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  max-width: 1600px;
+  /* Wide layout */
+  margin: 0 auto;
+  gap: 24px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* === PDF Section === */
+.room-pdf-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  /* Ensure it takes full height of container */
+}
+
+.pdf-viewer-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  /* Match Chatbot shadow */
+}
+
+.pdf-input-bar {
+  display: flex;
+  padding: 12px;
+  background: #f1f2f6;
+  border-bottom: 1px solid #e0e0e0;
+  gap: 10px;
+}
+
+.pdf-input-bar input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+
+.pdf-input-bar input:focus {
+  border-color: #2563eb;
+}
+
+.pdf-input-bar button {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pdf-input-bar button:hover {
+  background: #1d4ed8;
+}
+
+.pdf-display-area {
+  flex: 1;
+  /* Fills remaining vertical space */
+  position: relative;
+  background: #e5e7eb;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.pdf-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Simple lines for graph effect using pseudo-elements could be complex, 
+   keeping it simple as dots for now to match the general feel */
+
+
+/* === Chatbot Section (Modified) === */
+.room-chatbot {
+  background: white;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  /* Fill the other half */
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.room-chatbot h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Chat Window */
+.room-chat-window {
+  flex: 1;
+  overflow-y: auto;
+  background: #f5f6fa;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #eee;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-message {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 80%;
+  word-wrap: break-word;
+}
+
+.chat-message.bot {
+  background: #e0ecff;
+  color: #1e3a8a;
+  align-self: flex-start;
+}
+
+.chat-message.user {
+  background: #dcfce7;
+  color: #065f46;
+  align-self: flex-end;
+}
+
+
+/* Input Area */
+.room-chat-input {
+  display: flex;
+  gap: 10px;
+}
+
+.room-chat-input input {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.room-chat-input input:focus {
+  border-color: #2563eb;
+}
+
+.room-chat-input input:disabled {
+  background-color: #f3f4f6;
+}
+
+.room-chat-input button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-chat-input button:hover {
+  background: #1e40af;
+}
+
+.room-chat-input button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Responsive adjustment */
+/* Unused styles removed (pdf-input-bar) */
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+  .room-page {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .room-container {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  /* PDF Section on Mobile */
+  .room-pdf-section {
+    width: 100%;
+    /* Key change: Explicitly set height based on screen size as requested */
+    height: 60vh;
+    /* Give PDF a fixed height on mobile so it's usable */
+    min-height: 400px;
+  }
+
+  .pdf-viewer-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pdf-display-area {
+    height: 100%;
+    /* Ensure this fills the container */
+  }
+
+  /* Chatbot Section on Mobile */
+  .room-chatbot {
+    width: 100%;
+    height: 80vh;
+    /* Taller chat interface on mobile */
+    min-height: 500px;
+  }
+  .pdf-frame {
+    height: 80vh !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .room-container {
+    padding: 10px;
+  }
+
+  .room-pdf-section {
+    /* Smaller height for very small screens if needed */
+    height: 50vh;
+    min-height: 300px;
+  }
+
+  .room-chatbot {
+    height: 70vh;
+    min-height: 400px;
+  }
+
+  .pdf-frame {
+    height: 60vh !important;
+  }
+}

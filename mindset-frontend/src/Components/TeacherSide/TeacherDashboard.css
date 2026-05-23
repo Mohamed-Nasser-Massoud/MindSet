@@ -1,0 +1,272 @@
+/* ✅ General Layout */
+.teacher-dashboard {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ✅ Sticky Navbar */
+.teacher-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar left */
+.teacher-navbar-left h2 {
+  margin: 0;
+  color: #1f1f1f;
+  font-size: 22px;
+}
+
+/* Navbar right */
+.teacher-navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.teacher-navbar-right span {
+  color: #555;
+  font-size: 15px;
+}
+
+.teacher-logout-btn {
+  padding: 6px 14px;
+  border: 1px solid #147ae9;
+  background-color: white;
+  color: #147ae9;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.teacher-logout-btn:hover {
+  background-color: #147ae9;
+  color: white;
+}
+
+/* ✅ Menu Toggle (for mobile) */
+.teacher-menu-icon {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #147ae9;
+}
+
+
+
+/* ✅ Content Layout */
+.teacher-content {
+  padding: 40px 60px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Header */
+.teacher-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap
+}
+
+.teacher-header h3 {
+  color: #333;
+  margin: 0;
+  font-size: 20px;
+}
+
+.teacher-create-btn {
+  background-color: #147ae9;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.teacher-create-btn a {
+  color: white;
+  text-decoration: none;
+}
+
+.teacher-create-btn:hover {
+  background-color: #0f66c7;
+}
+
+
+
+/* ✅ Rooms Grid */
+.teacher-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.teacher-room-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  width: 320px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.teacher-room-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.teacher-room-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.teacher-room-card h4 {
+  margin: 0 0 10px;
+  color: #222;
+  font-size: 18px;
+}
+
+.teacher-room-card .code {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.teacher-room-card p {
+  color: #555;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.teacher-analytics-btn {
+  margin-top: 12px;
+  padding: 6px 12px;
+  background-color: #147ae9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.teacher-analytics-btn:hover {
+  background-color: #0f66c7;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 40px;
+  opacity: 0.85;
+}
+
+.empty-icon {
+  width: 140px;
+  margin-bottom: 15px;
+}
+
+.empty-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.empty-create-btn {
+  background-color: #4b6bfb;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.empty-create-btn:hover {
+  background-color: #3c56d8;
+}
+
+
+/* ✅ Responsive Design */
+@media (max-width: 2000px) {
+  .teacher-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .teacher-content {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-navbar {
+    padding: 10px 20px;
+  }
+
+  .teacher-menu-icon {
+    display: block;
+  }
+
+  .teacher-navbar-right {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    background: white;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+  }
+
+  .teacher-navbar-right.open {
+    display: flex;
+  }
+
+  .teacher-content {
+    padding: 20px;
+  }
+
+
+  .teacher-rooms {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-navbar-left h2 {
+    font-size: 18px;
+  }
+
+  .teacher-logout-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .teacher-create-btn {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}

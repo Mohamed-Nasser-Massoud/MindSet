@@ -1,0 +1,166 @@
+/* Base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f5f6f8;
+}
+
+/* Container */
+.create-room-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Card */
+.create-room-card {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.create-room-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Form fields */
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.create-room-container form input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  background-color: #fafafa;
+  font-size: 15px;
+}
+
+form input[type="text"]:focus {
+  border-color: #14a4ea;
+  outline: none;
+}
+
+/* Upload box */
+.upload-box {
+  border: 2px dashed #cbd5e0;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  text-align: center;
+  padding: 30px 15px;
+  margin-bottom: 25px;
+  cursor: pointer;
+  position: relative;
+}
+
+.upload-box input[type="file"] {
+  display: none;
+}
+
+.upload-label {
+  color: #444;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.upload-label strong {
+  color: #14a4ea;
+}
+
+.upload-hint {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+}
+
+/* Button */
+.create-room-btn {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #14a4ea;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.create-room-btn:hover {
+  background-color: #0078c7;
+}
+
+.create-room-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+/* Responsive */
+@media (max-width: 2000px) {
+  .create-room-card {
+    padding: 20px;
+  }
+
+  .create-room-card h2 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+  }
+
+  .upload-box {
+    padding: 20px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .create-room-container {
+    padding: 10px;
+  }
+
+  .create-room-card {
+    padding: 20px 15px;
+    max-width: 100%;
+  }
+}
+
+/* Error Message */
+.error-message {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+}
